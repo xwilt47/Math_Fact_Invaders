@@ -1,0 +1,12 @@
+applications:
+  - name: math-fact-invaders
+    memory: 64M
+    disk_quota: 256M
+    instances: 1
+    path: .
+    buildpack: staticfile_buildpack
+    env:
+      NODE_ENV: production
+    # Optional: uncomment and adjust the route if you want a custom hostname
+    # routes:
+    #   - route: my-custom-hostname.example.com

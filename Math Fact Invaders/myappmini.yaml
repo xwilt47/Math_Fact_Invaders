@@ -1,0 +1,41 @@
+# myapp.yaml - Kubernetes manifest for deploying and exposing 'myapp'
+
+# Specify the API version for the Deployment resource
+apiVersion: apps/v1 # Use the apps/v1 API for deployments
+# Define the kind of resource
+kind: Deployment # This is a Deployment resource
+# Metadata provides information about the resource
+metadata:
+    name: myapp-deployment # Name of the deployment
+spec:
+  selector:
+    matchLabels:
+      app: myapp # Select pods with label 'app: myapp'
+  replicas: 1 # Number of pod replicas to run
+  template:
+    metadata:
+      labels:
+        app: myapp # Label for pods created by this deployment
+    spec:
+      containers:
+      - name: myapp # Name of the container
+        image: mathfactlatestamd:latest # Docker image to use for the container
+        imagePullPolicy: Never # Use local image, do not pull from registry
+        ports:
+        - containerPort: 8080 # Expose port 8080 in the container
+---
+# Specify the API version for the Service resource
+apiVersion: v1 # Use the v1 API for services
+# Define the kind of resource
+kind: Service # This is a Service resource
+# Metadata provides information about the resource
+metadata:
+  name: myapp-service # Name of the service
+spec:
+  selector:
+    app: myapp # Select pods with label 'app: myapp'
+  type: LoadBalancer # Expose service externally (use NodePort for local access)
+  ports:
+    - protocol: TCP # Use TCP protocol
+      port: 8081 # Port exposed by the service
+      targetPort: 8080 # Port on the pod to forward traffic to
